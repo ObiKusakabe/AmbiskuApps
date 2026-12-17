@@ -1,0 +1,42 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ion-font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --ion-background-color: var(--ambis-canvas);
+  --ion-text-color: var(--ambis-ink);
+  --ion-color-primary: #7C3AED;
+  --ion-color-primary-contrast: #FFFFFF;
+  --ion-toolbar-background: var(--ambis-canvas);
+  --ion-toolbar-border-color: transparent;
+}
+
+html,
+body {
+  background-color: var(--ambis-canvas);
+  color: var(--ambis-ink);
+  font-family: var(--ion-font-family);
+  -webkit-font-smoothing: antialiased;
+}
+
+ion-content {
+  --background: var(--ambis-canvas);
+  --color: var(--ambis-ink);
+}
+
+ion-header::after {
+  display: none !important;
+}
+
+ion-toolbar {
+  --background: var(--ambis-canvas);
+  --border-width: 0;
+  --padding-start: 20px;
+  --padding-end: 20px;
+}
+
+/* Keep mobile shell comfortable on desktop preview */
+.ambis-scroll-body {
+  padding-bottom: var(--ambis-content-bottom-pad);
+}

@@ -1,0 +1,111 @@
+/* ==========================================================================
+   AmbisKu Soft Neo-Brutalism Design Tokens (20 Golden Master v2 Variables)
+   Synced 1:1 with AmbisKu_Master_Prototype.figcraft
+   ========================================================================== */
+
+:root {
+  /* Core Neutral Surfaces & Ink */
+  --ambis-canvas: #FAFAF9;
+  --ambis-surface: #FFFFFF;
+  --ambis-ink: #18181B;
+  --ambis-muted: #52525B;
+  --ambis-muted-hero: #3F3F46;
+  --ambis-track: #E4E4E7;
+
+  /* Brand & Semantic Accents */
+  --ambis-hero-bg: #FFD600;
+  --ambis-hero-soft: #FEF9C3;
+  --ambis-fab-bg: #F97316;
+  --ambis-pill-lime: #BEF264;
+  --ambis-cta-purple: #7C3AED;
+  --ambis-danger: #FCA5A5;
+
+  /* 4 Course Accents & Pastel Surfaces */
+  --course-1-accent: #7C3AED;
+  --course-2-accent: #0EA5E9;
+  --course-3-accent: #A3E635;
+  --course-4-accent: #F97316;
+
+  --course-1-surface: #DDD6FE;
+  --course-2-surface: #7DD3FC;
+  --course-3-surface: #BEF264;
+  --course-4-surface: #FED7AA;
+
+  /* Layout & Safe-Area Metrics */
+  --ambis-border-width: 1.5px;
+  --ambis-tabbar-height: 86px;
+  --ambis-content-bottom-pad: 104px;
+}
+
+/* Soft Neo-Brutalism Utility Primitives */
+.neo-border {
+  border: var(--ambis-border-width) solid var(--ambis-ink);
+}
+
+.neo-shadow {
+  box-shadow: 2px 2px 0px var(--ambis-ink);
+}
+
+.neo-card {
+  background: var(--ambis-surface);
+  border: var(--ambis-border-width) solid var(--ambis-ink);
+  border-radius: 20px;
+}
+
+.neo-hero-card {
+  background: var(--ambis-hero-bg);
+  border: var(--ambis-border-width) solid var(--ambis-ink);
+  border-radius: 24px;
+}
+
+.neo-badge-circle {
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  background: var(--ambis-surface);
+  border: var(--ambis-border-width) solid var(--ambis-ink);
+  box-shadow: 2px 2px 0px var(--ambis-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.neo-btn-lime {
+  background: var(--ambis-pill-lime);
+  color: var(--ambis-ink);
+  border: var(--ambis-border-width) solid var(--ambis-ink);
+  border-radius: 999px;
+  box-shadow: 2px 2px 0px var(--ambis-ink);
+  font-weight: 700;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.neo-btn-lime:active {
+  transform: translate(1.5px, 1.5px);
+  box-shadow: 0.5px 0.5px 0px var(--ambis-ink);
+}
+
+.neo-btn-purple {
+  background: var(--ambis-cta-purple);
+  color: #FFFFFF;
+  border: var(--ambis-border-width) solid var(--ambis-ink);
+  border-radius: 999px;
+  box-shadow: 2px 2px 0px var(--ambis-ink);
+  font-weight: 700;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.neo-btn-purple:active {
+  transform: translate(1.5px, 1.5px);
+  box-shadow: 0.5px 0.5px 0px var(--ambis-ink);
+}
+
+/* Hide scrollbars cleanly on horizontal swipe strips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

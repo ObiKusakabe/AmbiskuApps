@@ -22,6 +22,17 @@
       />
     </svg>
 
+    <!-- Center Floating FAB (aligned with notch at top: 6px) -->
+    <button
+      type="button"
+      aria-label="Ruang Fokus"
+      class="neo-border neo-shadow absolute left-1/2 top-[6px] z-20 flex h-[56px] w-[56px] -translate-x-1/2 items-center justify-center rounded-full bg-ambis-fab-bg transition-transform active:translate-y-[1.5px]"
+      :class="isActive('/tabs/focus') ? 'ring-2 ring-ambis-hero-bg ring-offset-2' : ''"
+      @click="go('/tabs/focus')"
+    >
+      <Timer :size="24" :stroke-width="2.2" class="text-ambis-ink" />
+    </button>
+
     <!-- Tab Buttons Grid -->
     <div class="relative z-10 grid h-full grid-cols-5 items-end pb-[8px] pt-[20px]">
       <!-- Beranda -->
@@ -72,18 +83,8 @@
         </span>
       </button>
 
-      <!-- Center FAB Spacer (FAB is positioned above notch) -->
-      <div class="relative flex items-center justify-center">
-        <button
-          type="button"
-          aria-label="Ruang Fokus"
-          class="neo-border neo-shadow absolute -top-[44px] flex h-[56px] w-[56px] items-center justify-center rounded-full bg-ambis-fab-bg transition-transform active:translate-x-[1.5px] active:translate-y-[1.5px]"
-          :class="isActive('/tabs/focus') ? 'ring-2 ring-ambis-hero-bg ring-offset-2' : ''"
-          @click="go('/tabs/focus')"
-        >
-          <Timer :size="24" :stroke-width="2.2" class="text-ambis-ink" />
-        </button>
-      </div>
+      <!-- Center FAB Spacer -->
+      <div aria-hidden="true"></div>
 
       <!-- Tugas -->
       <button

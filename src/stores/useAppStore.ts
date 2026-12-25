@@ -78,6 +78,11 @@ export const useAppStore = defineStore('app', () => {
     if (hydrated.value) return;
     freeAiTrialUsed.value = await localStore.get<boolean>('freeAiTrialUsed', false);
     userGeminiApiKey.value = await localStore.get<string>('userGeminiApiKey', '');
+    user.value = await localStore.get<UserProfile>(
+    'userProfile',
+    user.value
+  );
+
     hydrated.value = true;
   }
 
@@ -90,7 +95,13 @@ export const useAppStore = defineStore('app', () => {
     userGeminiApiKey.value = key.trim();
     await localStore.set('userGeminiApiKey', userGeminiApiKey.value);
   }
+  async function addCoins(amount: number) {
+  if (amount <= 0) return;
 
+  user.value.aiCoins += amount;
+
+  await localStore.set('userProfile', user.value);
+}
   return {
     user,
     courses,
@@ -100,5 +111,6 @@ export const useAppStore = defineStore('app', () => {
     hydrate,
     markFreeAiTrialUsed,
     setUserGeminiApiKey,
+    addCoins,
   };
 });

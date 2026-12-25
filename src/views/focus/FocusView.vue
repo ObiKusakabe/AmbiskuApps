@@ -1,6 +1,6 @@
 <template>
   <ion-page>
-    <ion-content :fullscreen="true">
+  <ion-content :fullscreen="true">
       <div class="focus-page">
 
         <!-- HEADER -->
@@ -111,95 +111,47 @@
             <span>({{ completedSteps }}/3)</span>
           </div>
 
-          <label
-            v-for="step in steps"
-            :key="step.id"
-            class="checklist-item"
-          >
-            <input
-              type="checkbox"
-              v-model="step.done"
-            />
-
-            <span :class="{ completed: step.done }">
-              {{ step.title }}
-            </span>
-          </label>
-
-        </section>
-
-      </div>
-
-      <!-- MODAL SELESAI -->
-      <div
-        v-if="showCompletion"
-        class="modal-overlay"
-        @click.self="closeCompletion"
-      >
-        <div class="completion-modal">
-
-          <div class="award-icon">
-            🏅
-          </div>
-
-          <h2>Sesi Fokus Selesai!</h2>
-
-          <p class="completion-description">
-            Kamu berhasil fokus 25 menit penuh pada
-            {{ currentMaterial }}.
-          </p>
-
-          <!-- HADIAH KOIN -->
-          <div class="reward-list">
-
-            <div class="reward-item coin-reward">
-              <span>🪙</span>
-              <strong>+10 Koin AI</strong>
-            </div>
-
-            <div class="reward-item streak-reward">
-              <span>🔥</span>
-              <strong>Streak 8 Hari</strong>
-            </div>
-
-          </div>
-
-          <!-- PENILAIAN -->
-          <h3>Seberapa paham materinya?</h3>
-
-          <div class="rating-list">
-
-            <button
-              v-for="rating in ratings"
-              :key="rating.name"
-              class="rating-button"
-              :class="{ chosen: selectedRating === rating.name }"
-              @click="selectedRating = rating.name"
+              <label
+              v-for="step in steps"
+              :key="step.id"
+              class="checklist-item"
             >
-              <span class="rating-icon">{{ rating.icon }}</span>
-              <span>{{ rating.name }}</span>
-            </button>
+              <input
+                type="checkbox"
+                v-model="step.done"
+              />
 
-          </div>
+              <span :class="{ completed: step.done }">
+                {{ step.title }}
+              </span>
+            </label>
 
-          <!-- KLAIM -->
-          <button
-            class="claim-button"
-            @click="claimReward"
-          >
-            {{ rewardClaimed ? 'Kembali' : 'Klaim +10 Koin & Kembali' }}
-          </button>
+          </section>
 
         </div>
-      </div>
 
-    </ion-content>
-  </ion-page>
+        <SessionCompleteModal
+          :is-open="showCompletion"
+          :material-name="currentMaterial"
+          :duration-minutes="25"
+          :streak-days="appStore.user.streakDays"
+          @claim="claimReward"
+          @close="closeCompletion"
+        />
+      </ion-content>
+    </ion-page>
 </template>
 
+
 <script setup lang="ts">
-import { ref, computed, onUnmounted } from 'vue';
+import { ref, computed, onUnmounted, onMounted } from 'vue';
 import { IonPage, IonContent } from '@ionic/vue';
+
+import { useAppStore } from '@/stores/useAppStore';
+import { localStore } from '@/services/storage/localStore';
+import SessionCompleteModal from '@/components/modals/SessionCompleteModal.vue';
+
+const appStore = useAppStore();
 
 // PENGATURAN TIMER
 const INITIAL_TIME = 25 * 60;
@@ -217,16 +169,45 @@ const selectedRating = ref('');
 const rewardClaimed = ref(false);
 
 const selectedSound = ref('Hening');
-const coins = ref(0);
+const coins = computed(() => appStore.user.aiCoins);
 const completedSessions = ref(0);
 
 let timerInterval: ReturnType<typeof setInterval> | undefined;
 
+// RIWAYAT SESI
+interface FocusSession {
+  date: string;
+  materialName: string;
+  durationMinutes: number;
+  rating: string;
+  sound: string;
+}
+
+const focusSessions = ref<FocusSession[]>([]);
+
+// MEMUAT DATA TERSIMPAN
+onMounted(async () => {
+  await appStore.hydrate();
+
+  focusSessions.value = await localStore.get<FocusSession[]>(
+    'focusSessions',
+    []
+  );
+
+  completedSessions.value = focusSessions.value.length;
+
+  selectedSound.value = await localStore.get<string>(
+    'focusPreferredSound',
+    'Hening'
+  );
+});
+
 // MATERI PEMBELAJARAN
 const materials = [
-  'Review Modul Manajemen Pemasaran',
-  'Review Modul Pemrograman',
-  'Review Modul Basis Data'
+  'Manajemen Pemasaran',
+  'Sistem Informasi',
+  'Riset Operasi',
+  'Kewirausahaan'
 ];
 
 const materialIndex = ref(0);
@@ -264,36 +245,41 @@ const progress = computed(() => {
   );
 });
 
-// PILIHAN SUARA
+// PILIHAN SUARA AMBIENT
 const sounds = [
   { name: 'Hening', locked: false },
   { name: 'Hujan', locked: false },
   { name: 'Kafe', locked: false },
   { name: 'Lo-Fi', locked: true },
-  { name: 'Perpustakaan', locked: false }
+  { name: 'Perpus', locked: false }
 ];
 
-function selectSound(sound: { name: string; locked: boolean }) {
+async function selectSound(sound: { name: string; locked: boolean }) {
   if (sound.locked) return;
 
   selectedSound.value = sound.name;
+
+  await localStore.set(
+    'focusPreferredSound',
+    selectedSound.value
+  );
 }
 
-// CHECKLIST
+// CHECKLIST LOKAL
 const steps = ref([
   {
     id: 1,
-    title: 'Baca ringkasan Bab 1 (Segmentasi Pasar)',
+    title: 'Baca dan pahami materi pembelajaran',
     done: true
   },
   {
     id: 2,
-    title: 'Catat 5 perbedaan Targeting & Positioning',
+    title: 'Catat poin-poin penting materi',
     done: false
   },
   {
     id: 3,
-    title: 'Kerjakan latihan 5 soal kuis AI',
+    title: 'Kerjakan latihan soal',
     done: false
   }
 ]);
@@ -352,16 +338,39 @@ function finishSession() {
   showCompletion.value = true;
 }
 
-// KLAIM HADIAH
-function claimReward() {
-  if (!rewardClaimed.value) {
-    coins.value += 10;
-    completedSessions.value++;
-    rewardClaimed.value = true;
-    return;
-  }
+// KLAIM HADIAH DAN SIMPAN RIWAYAT
+async function claimReward(rating: string) {
+  if (rewardClaimed.value || !isFinished.value) return;
 
-  closeCompletion();
+  // Mencegah hadiah diklaim lebih dari satu kali
+  rewardClaimed.value = true;
+  selectedRating.value = rating;
+
+  const newSession: FocusSession = {
+    date: new Date().toISOString(),
+    materialName: currentMaterial.value,
+    durationMinutes: 25,
+    rating,
+    sound: selectedSound.value
+  };
+
+  try {
+    await appStore.addCoins(10);
+
+    focusSessions.value.push(newSession);
+
+    await localStore.set(
+      'focusSessions',
+      focusSessions.value
+    );
+
+    completedSessions.value = focusSessions.value.length;
+
+    closeCompletion();
+  } catch (error) {
+    console.error('Gagal menyimpan hadiah sesi fokus:', error);
+    rewardClaimed.value = false;
+  }
 }
 
 // TUTUP MODAL
@@ -395,6 +404,7 @@ function resetTimer() {
 onUnmounted(() => {
   if (timerInterval) {
     clearInterval(timerInterval);
+    timerInterval = undefined;
   }
 });
 </script>

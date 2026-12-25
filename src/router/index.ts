@@ -35,12 +35,17 @@ const routes: Array<RouteRecordRaw> = [
         name: 'Tasks',
         component: () => import('@/views/tasks/TasksView.vue'),
       },
-      {
+            {
         path: 'profile',
         name: 'Profile',
         component: () => import('@/views/profile/ProfileView.vue'),
       },
     ],
+  },
+  {
+    path: '/security',
+    name: 'Security',
+    component: () => import('@/views/profile/SecurityView.vue'),
   },
 ];
 

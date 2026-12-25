@@ -42,6 +42,11 @@ const routes: Array<RouteRecordRaw> = [
       },
     ],
   },
+  {
+    path: '/vault/:courseId',
+    name: 'CourseDetail',
+    component: () => import('@/views/vault/CourseDetailView.vue'),
+  },
 ];
 
 const router = createRouter({
